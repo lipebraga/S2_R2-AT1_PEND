@@ -8,9 +8,29 @@ const texto = input.value
 
 const li = document.createElement("li")
 
-li.className = "list-group-item d-flex justify-content-between"
+li.className = "list-group-item d-flex align-items-center gap-3"
 
-li.textContent = texto
+const checkbox = document.createElement("input")
+
+checkbox.type = "checkbox"
+
+const span = document.createElement("span")
+
+span.textContent = texto
+
+checkbox.addEventListener("change", () => {
+
+if(checkbox.checked){
+
+span.style.textDecoration = "line-through"
+
+}else{
+
+span.style.textDecoration = "none"
+
+}
+
+})
 
 const btnRemover = document.createElement("button")
 
@@ -23,6 +43,8 @@ li.remove()
 
 })
 
+li.appendChild(checkbox)
+li.appendChild(span)
 li.appendChild(btnRemover)
 
 lista.appendChild(li)
