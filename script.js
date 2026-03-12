@@ -1,10 +1,20 @@
 const input = document.getElementById("inputTarefa")
 const botao = document.getElementById("btnAdicionar")
 const lista = document.getElementById("listaTarefas")
+const mensagem = document.getElementById("mensagem")
 
 botao.addEventListener("click", () => {
 
 const texto = input.value
+
+if(texto === ""){
+
+mensagem.textContent = "Tarefa vazia!"
+mensagem.className = "text-danger fw-bold"
+
+return
+
+}
 
 const li = document.createElement("li")
 
@@ -22,11 +32,11 @@ checkbox.addEventListener("change", () => {
 
 if(checkbox.checked){
 
-span.style.textDecoration = "line-through"
+span.classList.add("tarefa-concluida")
 
 }else{
 
-span.style.textDecoration = "none"
+span.classList.remove("tarefa-concluida")
 
 }
 
@@ -35,7 +45,7 @@ span.style.textDecoration = "none"
 const btnRemover = document.createElement("button")
 
 btnRemover.textContent = "Remover"
-btnRemover.className = "btn btn-danger btn-sm"
+btnRemover.className = "btn btn-danger btn-sm ms-auto"
 
 btnRemover.addEventListener("click", () => {
 
@@ -50,5 +60,8 @@ li.appendChild(btnRemover)
 lista.appendChild(li)
 
 input.value = ""
+
+mensagem.textContent = "Tarefa adicionada!"
+mensagem.className = "text-success fw-bold"
 
 })
